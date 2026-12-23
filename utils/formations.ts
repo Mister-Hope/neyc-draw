@@ -80,6 +80,12 @@ function buildRowCounts(count: number, type: FormationType): number[] {
   if (count === 23) {
     return type === "kernel" ? [5, 7, 8, 3] : [5, 6, 7, 3, 2];
   }
+  if (count === 30) {
+    return type === "kernel" ? [6, 7, 8, 6, 3] : [5, 6, 8, 7, 4];
+  }
+  if (count === 29) {
+    return type === "kernel" ? [6, 7, 8, 5, 3] : [5, 6, 8, 7, 3];
+  }
 
   // Fallback for any custom member count: middle row longest, full top, narrow tucked bottom
   const rowCount = count <= 14 ? 3 : count <= 22 ? 4 : 5;

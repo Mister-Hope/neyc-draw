@@ -61,7 +61,8 @@ export const ROUND_META: RoundMeta[] = [
 ];
 
 /**
- * 三轮八组抽奖配置（3-3-2，共 8 次，总名额 (24+23)*4 = 188 人）
+ * 三轮八组抽奖配置（3-3-2，共 8 次，总名额 (30+29)*4 = 236 人）
+ * 名额与默认参与名单人数一致，八组全部抽完后每位参与者均有奖。
  * 仅保留最清晰、绝对无重叠的两种东方排布预设：
  * - kernel: 目形果核阵（居中饱满、两端收尖的错落对称阵）
  * - brick:  错落砖叠（交错半步偏移的规整砌砖阵）
@@ -72,7 +73,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     round: 1,
     groupInRound: "A",
     name: "三阳开泰奖",
-    count: 24,
+    count: 30,
     description: "三阳启泰，万象维新，愿您新岁开局顺遂、前程坦荡。",
     stageName: "第 1 组",
     stageAccent: "#e4b35c",
@@ -84,7 +85,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     round: 1,
     groupInRound: "B",
     name: "喜气洋洋奖",
-    count: 23,
+    count: 29,
     description: "喜气盈庭，清和致福，愿您朝朝皆有欢欣、岁岁常安。",
     stageName: "第 2 组",
     stageAccent: "#d95b48",
@@ -96,7 +97,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     round: 1,
     groupInRound: "C",
     name: "瑞羊呈祥奖",
-    count: 24,
+    count: 30,
     description: "灵羊衔瑞，祥云护岁，愿您所求皆有所应、所行皆遇良机。",
     stageName: "第 3 组",
     stageAccent: "#e4c274",
@@ -108,7 +109,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     round: 2,
     groupInRound: "A",
     name: "万象更新奖",
-    count: 23,
+    count: 29,
     description: "岁序更迭，万象焕新，愿您新岁满目生辉、步步皆景。",
     stageName: "第 1 组",
     stageAccent: "#e26a56",
@@ -120,7 +121,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     round: 2,
     groupInRound: "B",
     name: "和羊致远奖",
-    count: 24,
+    count: 30,
     description: "温良如羊，行稳致远，愿您心有暖意、步履从容向未来。",
     stageName: "第 2 组",
     stageAccent: "#e5c16d",
@@ -132,7 +133,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     round: 2,
     groupInRound: "C",
     name: "春风得意奖",
-    count: 23,
+    count: 29,
     description: "春风得意，才思舒展，愿您顺风顺遂、常怀惬意与荣光。",
     stageName: "第 3 组",
     stageAccent: "#eab95e",
@@ -144,7 +145,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     round: 3,
     groupInRound: "A",
     name: "金羊献瑞奖",
-    count: 24,
+    count: 30,
     description: "金晖照庭，瑞气充盈，愿您福泽绵厚、嘉事连连而至。",
     stageName: "第 1 组",
     stageAccent: "#e8ca7e",
@@ -156,7 +157,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     round: 3,
     groupInRound: "B",
     name: "羊年大吉奖",
-    count: 23,
+    count: 29,
     description: "辞旧迎新，万福骈臻，愿您 2027 喜气洋洋、顺遂长安。",
     stageName: "第 2 组",
     stageAccent: "#dc533f",
