@@ -1,34 +1,56 @@
 import React from "react";
+import { ROUND_META } from "../constants";
 
 interface RoundIntroStageProps {
   round: number;
+  stageName: string;
+  prizeName: string;
   onContinue: () => void;
 }
 
 export const RoundIntroStage: React.FC<RoundIntroStageProps> = ({
   round,
+  stageName,
+  prizeName,
   onContinue,
 }) => {
+  const meta = ROUND_META.find((m) => m.round === round) || ROUND_META[0];
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] animate-fade-in text-center">
-      <div className="mb-6 px-8 py-2 bg-festival-gold/20 border border-festival-gold/50 rounded-full text-festival-gold text-2xl font-bold animate-pulse">
-        即将开启
+    <div className="stage-fade-in flex flex-col items-center justify-center text-center max-w-2xl px-6 pointer-events-auto">
+      <div className="lacquer-plaque rounded-2xl px-8 md:px-14 py-9 md:py-11 flex flex-col items-center mb-8">
+        <div className="flex items-center gap-3 text-xs md:text-sm tracking-[0.22em] text-[#ffd985] mb-3.5 hero-title-shadow">
+          <span>第 {round} 轮</span>
+          <span aria-hidden="true">·</span>
+          <span>{stageName}</span>
+          <span aria-hidden="true">·</span>
+          <span>{prizeName}</span>
+        </div>
+
+        <h1
+          className="font-serif font-bold text-[#fffaf0] hero-title-shadow tracking-[0.12em] mb-4"
+          style={{
+            fontSize: "clamp(2.1rem, 4.8vw, 4rem)",
+            lineHeight: 1.15,
+            textWrap: "balance",
+          }}
+        >
+          {meta.title}
+        </h1>
+
+        <div className="gold-rule h-px w-44 mb-4" />
+
+        <p className="text-base md:text-lg text-[#fff2d2] font-serif tracking-wide max-w-xl leading-relaxed hero-title-shadow">
+          {meta.motto}
+        </p>
       </div>
 
-      <h1 className="text-7xl md:text-9xl font-black text-white mb-12 font-serif animate-text-glow tracking-tighter">
-        现在开始第 <span className="text-festival-gold">{round}</span> 轮抽奖
-      </h1>
-
-      <p className="text-2xl text-yellow-100/70 mb-16 italic font-serif">
-        “ 锦绣前程，好运连连 ”
-      </p>
-
       <button
+        type="button"
         onClick={onContinue}
-        className="group relative px-20 py-6 text-3xl font-black text-red-900 bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-500 rounded-full shadow-[0_0_50px_rgba(252,211,77,0.4)] hover:scale-110 active:scale-95 transition-all duration-500 overflow-hidden"
+        className="btn-seal-primary px-11 py-3.5 text-base md:text-lg rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d380]"
       >
-        <span className="relative z-10">开始本轮抽奖</span>
-        <div className="absolute inset-0 bg-white/30 translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out skew-x-12"></div>
+        进入本轮
       </button>
     </div>
   );

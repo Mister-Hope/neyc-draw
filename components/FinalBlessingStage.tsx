@@ -1,43 +1,55 @@
 import React from "react";
+import { LOTTERY_CONFIG } from "../constants";
 
 interface FinalBlessingStageProps {
+  totalWinners: number;
   onReview: () => void;
-  onRestart: () => void;
 }
 
 export const FinalBlessingStage: React.FC<FinalBlessingStageProps> = ({
+  totalWinners,
   onReview,
-  onRestart,
 }) => {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] animate-fade-in text-center">
-      <div className="w-40 h-40 bg-red-600 rounded-full border-4 border-festival-gold flex items-center justify-center shadow-[0_0_50px_rgba(252,211,77,0.4)] mb-10 animate-float">
-        <span className="text-[100px] font-serif text-festival-gold font-bold">
-          福
-        </span>
+    <div className="stage-fade-in flex flex-col items-center justify-center text-center max-w-3xl px-6 pointer-events-auto">
+      <div className="lacquer-plaque rounded-2xl px-8 md:px-14 py-9 md:py-11 flex flex-col items-center mb-8">
+        <div className="flex items-center gap-3 mb-4">
+          <span className="gold-rule h-px w-10" />
+          <span className="font-serif text-base md:text-lg tracking-[0.28em] text-[#ffd985] hero-title-shadow tabular-nums">
+            {LOTTERY_CONFIG.appYearDisplay}
+          </span>
+          <span className="gold-rule h-px w-10" />
+        </div>
+
+        <h1
+          className="font-serif font-bold text-[#fffaf0] hero-title-shadow tracking-[0.12em] mb-4"
+          style={{
+            fontSize: "clamp(2.2rem, 4.8vw, 4.1rem)",
+            lineHeight: 1.15,
+            textWrap: "balance",
+          }}
+        >
+          {LOTTERY_CONFIG.finalHeadline}
+        </h1>
+
+        <div className="gold-rule h-px w-48 mb-5" />
+
+        <p className="text-base md:text-xl text-[#fff3d4] font-serif leading-relaxed max-w-2xl mb-4 hero-title-shadow">
+          {LOTTERY_CONFIG.finalBlessing}
+        </p>
+
+        <p className="text-xs md:text-sm text-[#ffd985] tabular-nums hero-title-shadow">
+          三轮八组礼遇已全部揭晓 · 共祝贺 {totalWinners} 位师生员工
+        </p>
       </div>
 
-      <h1 className="text-6xl md:text-8xl font-black text-white mb-6 font-serif tracking-tight">
-        福气已全部送完
-      </h1>
-
-      <p className="text-3xl text-festival-gold-glow mb-16 italic font-serif">
-        祝愿每一位家人马年大吉，万事如意！
-      </p>
-
-      <div className="flex flex-col sm:flex-row gap-6">
+      <div className="flex flex-wrap items-center justify-center gap-5">
         <button
+          type="button"
           onClick={onReview}
-          className="px-12 py-5 text-xl font-bold text-white bg-black/40 border-2 border-festival-gold/30 rounded-full hover:bg-black/60 transition-all shadow-lg"
+          className="btn-seal-primary px-11 py-3.5 text-base rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
         >
-          回顾抽奖结果
-        </button>
-
-        <button
-          onClick={onRestart}
-          className="px-12 py-5 text-xl font-bold text-red-300 hover:text-white transition-colors"
-        >
-          返回首页
+          查看全部名单
         </button>
       </div>
     </div>

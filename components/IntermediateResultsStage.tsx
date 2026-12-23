@@ -1,82 +1,149 @@
-import React from "react";
-import { Winner } from "../types";
-import { SUB_TITLE } from "../constants";
+import React, { useState } from "react";
+import { FormationType, PrizeCategory } from "../types";
 
 interface IntermediateResultsStageProps {
-  prizeName: string;
+  prize: PrizeCategory;
   winners: string[];
-  onNext: () => void;
-  isLast: boolean;
+  onNext?: () => void;
+  isLast?: boolean;
+  isNextNewRound?: boolean;
+  nextStageName?: string;
+  reviewMode?: boolean;
+  onExitReview?: () => void;
+  onPrevReviewed?: () => void;
+  onNextReviewed?: () => void;
+  hasPrevReviewed?: boolean;
+  hasNextReviewed?: boolean;
 }
 
-export const IntermediateResultsStage: React.FC<
-  IntermediateResultsStageProps
-> = ({ prizeName, winners, onNext, isLast }) => {
+const FORMATION_LABELS: Record<FormationType, string> = {
+  kernel: "目形果核阵",
+  brick: "错落砖叠",
+};
+
+/**
+ * SINGLE-REVEAL HUD:
+ * The glare-free 3D red-and-gold 回纹 name plaques stay settled steadily right in the
+ * center of the viewport so the host can read them aloud immediately with ZERO
+ * duplicate/overlapping 2D re-animation!
+ */
+export const IntermediateResultsStage: React.FC<IntermediateResultsStageProps> = ({
+  prize,
+  winners,
+  onNext,
+  isLast = false,
+  isNextNewRound = false,
+  nextStageName,
+  reviewMode = false,
+  onExitReview,
+  onPrevReviewed,
+  onNextReviewed,
+  hasPrevReviewed = false,
+  hasNextReviewed = false,
+}) => {
+  const [copied, setCopied] = useState(false);
+
+  const nextLabel = isLast
+    ? "礼成祝福"
+    : isNextNewRound
+      ? `进入第 ${prize.round + 1} 轮`
+      : `继续本轮${nextStageName || "下一组"}`;
+
+  const handleCopyBatch = () => {
+    const content = `第 ${prize.round} 轮 · ${prize.name}（${winners.length} 人）\n${winners.join("  ")}`;
+    navigator.clipboard
+      ?.writeText(content)
+      .then(() => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+      })
+      .catch(() => {});
+  };
+
   return (
-    <div className="w-full max-w-6xl mx-auto flex flex-col items-center animate-fade-in py-10">
-      <div className="text-center mb-8">
-        <h3 className="text-2xl text-festival-gold mb-2 font-bold tracking-widest opacity-80 font-serif">
-          {SUB_TITLE}
-        </h3>
-        <h2 className="text-6xl md:text-7xl font-black text-white font-serif drop-shadow-lg tracking-tight mb-2">
-          {prizeName} <span className="text-festival-gold">·</span> 获奖名单
+    <div className="w-full h-full flex flex-col items-center justify-between py-1 pointer-events-none">
+      {/* Compact high-contrast lacquer header keeping settled 3D curved-arc plaques 100% unobstructed */}
+      <div className="stage-fade-in lacquer-plaque rounded-2xl text-center max-w-2xl px-7 py-2.5 mt-0">
+        <div className="flex items-center justify-center gap-3 text-xs md:text-sm tracking-[0.2em] text-[#ffd985] mb-0.5 tabular-nums hero-title-shadow">
+          {reviewMode && <span>回看</span>}
+          {reviewMode && <span aria-hidden="true">·</span>}
+          <span>第 {prize.round} 轮</span>
+          <span aria-hidden="true">·</span>
+          <span>{prize.stageName}</span>
+          <span aria-hidden="true">·</span>
+          <span>{FORMATION_LABELS[prize.formation]}</span>
+          <span aria-hidden="true">·</span>
+          <span>共 {winners.length} 人</span>
+        </div>
+
+        <h2
+          className="font-serif font-bold text-[#fffaf0] hero-title-shadow tracking-[0.12em]"
+          style={{ fontSize: "clamp(1.6rem, 3.2vw, 2.7rem)", lineHeight: 1.15 }}
+        >
+          {prize.name} · 获奖名单
         </h2>
-        <div className="h-1 w-48 bg-gradient-to-r from-transparent via-festival-gold to-transparent mx-auto mt-4 opacity-50"></div>
       </div>
 
-      <div className="w-full bg-black/40 backdrop-blur-2xl rounded-[40px] p-10 border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.6)] mb-12 relative overflow-hidden">
-        {/* Decorative watermark */}
-        <div className="absolute -bottom-10 -right-10 text-[200px] font-black text-white/5 select-none pointer-events-none font-serif leading-none">
-          喜
-        </div>
+      {/* Completely unobstructed center displaying the settled glare-free 3D cards directly */}
+      <div className="flex-1" />
 
-        <div
-          className={`grid gap-5 ${
-            winners.length > 20
-              ? "grid-cols-4 sm:grid-cols-6 md:grid-cols-8"
-              : "grid-cols-3 sm:grid-cols-4 md:grid-cols-5"
-          }`}
-        >
-          {winners.map((name, idx) => (
-            <div
-              key={idx}
-              className="draw-card relative overflow-hidden aspect-square rounded-2xl flex items-center justify-center p-2 text-center bg-gradient-to-br from-red-600 via-red-700 to-red-900 border border-festival-gold shadow-xl transition-transform duration-500"
+      <div className="mb-3 flex flex-wrap items-center justify-center gap-3 md:gap-4 pointer-events-auto">
+        {reviewMode ? (
+          <>
+            <button
+              type="button"
+              disabled={!hasPrevReviewed}
+              onClick={onPrevReviewed}
+              className="btn-seal-secondary px-5 py-2.5 text-sm rounded-lg disabled:opacity-35 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span className="text-white text-xl md:text-2xl font-black drop-shadow-md z-10">
-                {name}
-              </span>
+              上一组
+            </button>
 
-              {/* 华丽的扫光效果 */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/30 to-white/0 translate-x-[-150%] animate-shine pointer-events-none"></div>
+            <button
+              type="button"
+              onClick={onExitReview}
+              className="btn-seal-primary px-9 py-2.5 text-base rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              返回当前
+            </button>
 
-              {/* 背景微光 */}
-              <div className="absolute inset-0 bg-red-400/10 mix-blend-overlay"></div>
-            </div>
-          ))}
-        </div>
+            <button
+              type="button"
+              disabled={!hasNextReviewed}
+              onClick={onNextReviewed}
+              className="btn-seal-secondary px-5 py-2.5 text-sm rounded-lg disabled:opacity-35 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              下一组
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyBatch}
+              className="btn-seal-secondary px-5 py-2.5 text-sm rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {copied ? "已复制" : "复制本组"}
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={onNext}
+              className="btn-seal-primary px-11 py-3 text-base rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d380]"
+            >
+              {nextLabel}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyBatch}
+              className="btn-seal-secondary px-5 py-3 text-sm rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {copied ? "已复制" : "复制本组"}
+            </button>
+          </>
+        )}
       </div>
-
-      <button
-        onClick={onNext}
-        className="group px-20 py-6 text-2xl font-black bg-gradient-to-b from-red-600 to-red-800 border-2 border-festival-gold/60 text-white rounded-full shadow-[0_15px_40px_rgba(185,28,28,0.4)] hover:scale-110 active:scale-95 transition-all duration-500 flex items-center gap-4"
-      >
-        <span className="relative">
-          {isLast ? "送出最后一份福气" : "开启后续奖项"}
-        </span>
-        <svg
-          className="w-8 h-8 group-hover:translate-x-2 transition-transform duration-500"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={3}
-            d="M14 5l7 7m0 0l-7 7m7-7H3"
-          />
-        </svg>
-      </button>
     </div>
   );
 };
