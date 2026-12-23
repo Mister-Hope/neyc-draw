@@ -25,7 +25,7 @@ export const CourtyardCanvas: React.FC<CourtyardCanvasProps> = ({
   // Canvas 贴图在创建时会直接按字体名绘制文字；先等本地字体就绪，避免首屏贴图回退到系统字体
   useEffect(() => {
     let cancelled = false;
-    const sample = "东北育才新年联欢";
+    const sample = "东北育才团拜会";
 
     const waitForFonts = async () => {
       try {

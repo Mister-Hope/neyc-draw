@@ -2,7 +2,7 @@ import { PrizeCategory, RoundMeta } from "../types";
 
 /**
  * ============================================================================
- * 2027 新年联欢会抽奖集中配置中心
+ * 2027 团拜会抽奖集中配置中心
  * ----------------------------------------------------------------------------
  * 只需修改本文件即可完成年度活动更新：
  * 1. 基本信息（年份、学校名、标题、开场/结束祝福语）
@@ -14,7 +14,7 @@ import { PrizeCategory, RoundMeta } from "../types";
 export const LOTTERY_CONFIG = {
   year: 2027,
   schoolName: "东北育才",
-  appTitle: "东北育才新年联欢",
+  appTitle: "东北育才团拜会",
   appYearDisplay: "2027",
   appSubtitle: "瑞启新岁 · 喜气洋洋",
   startQuote: "三阳开泰迎新岁，万象更新贺佳年",

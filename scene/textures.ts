@@ -272,7 +272,7 @@ export function createProceduralTextures(
   gctx.strokeRect(24, 24, 464, 336);
   const goldScreen = register(new THREE.CanvasTexture(scrCanvas));
 
-  // 7. Prominent classical gate plaque ("东北育才新年联欢 · 2027")
+  // 7. Prominent classical gate plaque ("东北育才团拜会 · 2027")
   const plaqueCanvas = document.createElement("canvas");
   plaqueCanvas.width = 768;
   plaqueCanvas.height = 240;
@@ -292,7 +292,7 @@ export function createProceduralTextures(
   pctx.textAlign = "center";
   pctx.textBaseline = "middle";
   pctx.font = '700 66px "Noto Serif SC", "Songti SC", serif';
-  pctx.fillText(`${schoolLabel}新年联欢`, 384, 96);
+  pctx.fillText(`${schoolLabel}团拜会`, 384, 96);
   pctx.fillStyle = "#f5d380";
   pctx.font = '700 44px "Noto Serif SC", "Songti SC", serif';
   pctx.fillText(yearStr, 384, 170);

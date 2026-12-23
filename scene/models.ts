@@ -2437,7 +2437,7 @@ export function createSpiritSheep(mats: MaterialLibrary): SpiritSheepRig {
 
 /**
  * True Classical Chinese Grand Residence Gatehouse (宅院广亮大门)
- * with LIFTED roof eaves so the entire "东北育才新年联欢 · 2027" plaque has generous clear headroom!
+ * with LIFTED roof eaves so the entire "东北育才团拜会 · 2027" plaque has generous clear headroom!
  */
 export interface CourtyardGateRig {
   group: THREE.Group;
@@ -2751,7 +2751,7 @@ export function createCourtyardGate(
     group.add(finial);
   });
 
-  // Prominent gilded plaque ("东北育才新年联欢 · 2027") — mounted VERTICALLY with clear headroom!
+  // Prominent gilded plaque ("东北育才团拜会 · 2027") — mounted VERTICALLY with clear headroom!
   const plaqueBacking = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.66, 0.24), mats.burnishedBrass);
   plaqueBacking.position.set(0, 6.92, 1.18);
   group.add(plaqueBacking);
