@@ -87,7 +87,7 @@ export const IntermediateResultsStage: React.FC<IntermediateResultsStageProps> =
       {/* Completely unobstructed center displaying the settled glare-free 3D cards directly */}
       <div className="flex-1" />
 
-      <div className="mb-3 flex flex-wrap items-center justify-center gap-3 md:gap-4 pointer-events-auto">
+      <div className="mb-14 flex flex-wrap items-center justify-center gap-3 md:gap-4 pointer-events-auto">
         {reviewMode ? (
           <>
             <button
