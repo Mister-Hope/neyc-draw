@@ -48,7 +48,7 @@ export const DrawingStage: React.FC<DrawingStageProps> = ({
       {/* Central viewport remains 100% open for the courtyard & 3D flying red-gold plaques */}
       <div className="flex-1" />
 
-      <div className="mb-3 pointer-events-auto">
+      <div className="mb-14 pointer-events-auto">
         {status === "idle" && (
           <button
             type="button"
