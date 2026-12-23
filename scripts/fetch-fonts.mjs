@@ -15,7 +15,8 @@ import path from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 
 const ROOT = path.join(import.meta.dirname, "..");
-const FONT_DIR = path.join(ROOT, "public/assets/fonts");
+// 放在源码资源目录而不是 public：由 Vite 按内容哈希输出文件名，字体更新后浏览器不会复用旧缓存。
+const FONT_DIR = path.join(ROOT, "assets/fonts");
 const CSS_FILE = path.join(FONT_DIR, "fonts.css");
 
 /** 现代 Chrome UA：让 Google 返回 woff2 + 可变字体。 */
