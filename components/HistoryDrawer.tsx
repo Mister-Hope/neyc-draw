@@ -42,7 +42,7 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
               已抽名单 · 实景回看
             </h2>
             <p className="text-xs text-[#fff3d6]/68 mt-0.5 tabular-nums">
-              点击任意已抽组别，可还原当时机位与弧形人名牌顺序（已出 {totalWinners} 人）
+              点击任意已抽组别，可回看该组获奖名单（已出 {totalWinners} 人）
             </p>
           </div>
           <button
@@ -94,7 +94,7 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
                         </div>
                         {isDrawn && (
                           <div className="mt-1.5 text-[11px] text-[#ffe29a]/75">
-                            {isActive ? "正在回看" : "还原机位与阵型"}
+                            {isActive ? "正在回看" : "回看本组"}
                           </div>
                         )}
                       </button>

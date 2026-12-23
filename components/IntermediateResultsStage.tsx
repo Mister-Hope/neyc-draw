@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FormationType, PrizeCategory } from "../types";
+import { PrizeCategory } from "../types";
 
 interface IntermediateResultsStageProps {
   prize: PrizeCategory;
@@ -15,11 +15,6 @@ interface IntermediateResultsStageProps {
   hasPrevReviewed?: boolean;
   hasNextReviewed?: boolean;
 }
-
-const FORMATION_LABELS: Record<FormationType, string> = {
-  kernel: "目形果核阵",
-  brick: "错落砖叠",
-};
 
 /**
  * SINGLE-REVEAL HUD:
@@ -70,8 +65,6 @@ export const IntermediateResultsStage: React.FC<IntermediateResultsStageProps> =
           <span>第 {prize.round} 轮</span>
           <span aria-hidden="true">·</span>
           <span>{prize.stageName}</span>
-          <span aria-hidden="true">·</span>
-          <span>{FORMATION_LABELS[prize.formation]}</span>
           <span aria-hidden="true">·</span>
           <span>共 {winners.length} 人</span>
         </div>
