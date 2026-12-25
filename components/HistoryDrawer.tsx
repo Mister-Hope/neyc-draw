@@ -89,7 +89,7 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
                           <span>{prize.stageName}</span>
                           <span>{isDrawn ? `${batch.length} 人` : "未抽取"}</span>
                         </div>
-                        <div className="font-serif text-sm font-medium text-[#fff6e6] truncate">
+                        <div className="font-serif text-sm font-medium text-[#fff6e6] leading-snug break-words">
                           {prize.name}
                         </div>
                         {isDrawn && (

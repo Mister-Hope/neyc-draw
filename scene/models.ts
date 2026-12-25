@@ -3285,6 +3285,13 @@ export function createCornerVignette(
       gifts.position.set(-3.15, 0, 0.65);
       gifts.rotation.y = 0.45;
       g.add(gifts);
+      // The tall lantern post belongs on the 25-person vignette so its timber frame
+      // stays in the side margins instead of crossing the wider 30+ winner arrays.
+      const lp = createStandingLanternPost(mats);
+      lp.position.set(-5.4, 0, 0.25);
+      lp.rotation.y = 0.25;
+      lp.scale.setScalar(0.84);
+      g.add(lp);
       const vase = createPorcelainPlumVase(mats, true, 1.08);
       vase.position.set(3.45, 0, -0.15);
       g.add(vase);
@@ -3358,12 +3365,7 @@ export function createCornerVignette(
       break;
     }
     case 7: {
-      // Standing timber lantern post left + Taihu rockery & gifts right
-      const lp = createStandingLanternPost(mats);
-      lp.position.set(-3.75, 0, 0.25);
-      lp.rotation.y = 0.25;
-      lp.scale.setScalar(0.84);
-      g.add(lp);
+      // Keep this vignette low so the 32-person award layout owns the full frame.
       const rock = createTaihuRockery(mats, 103, 0.88);
       rock.position.set(3.3, 0, 0.35);
       g.add(rock);

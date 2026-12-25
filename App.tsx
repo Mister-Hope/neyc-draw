@@ -19,6 +19,7 @@ import {
 } from "./constants";
 import { shuffleArray } from "./utils/lottery";
 import { audioEngine } from "./utils/audio";
+import { downloadResultsTxt } from "./utils/resultsExport";
 
 interface SavedState {
   stage: AppStage;
@@ -476,6 +477,8 @@ const App: React.FC = () => {
     audioEngine.playCameraSweep();
   }, []);
 
+  const handleExportResults = useCallback(() => downloadResultsTxt(winners), [winners]);
+
   // Map AppStage + local animation/review state -> 3D scene choreography phase
   const scenePhase: ScenePhase = useMemo(() => {
     if (isReviewing) return "draw_settled";
@@ -659,6 +662,7 @@ const App: React.FC = () => {
           <FinalBlessingStage
             totalWinners={winners.length}
             onReview={() => setStage(AppStage.RESULTS)}
+            onExport={handleExportResults}
           />
         )}
 
@@ -666,6 +670,7 @@ const App: React.FC = () => {
           <ResultsStage
             winners={winners}
             onReplayGroup={handleOpenReplay}
+            onExport={handleExportResults}
           />
         )}
       </Layout>

@@ -90,11 +90,11 @@ export const ConfigDrawer: React.FC<ConfigDrawerProps> = ({
                   className="flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#f0cb78]/22 text-[#fff6e6]/90"
                   style={{ backgroundColor: "rgba(88, 20, 16, 0.72)" }}
                 >
-                  <span>
+                  <span className="min-w-0 break-words leading-relaxed">
                     第{p.round}轮 · {p.stageName} ·{" "}
                     <strong className="font-serif font-medium text-[#fbe3a6]">{p.name}</strong>
                   </span>
-                  <span className="text-[#fff3d6]/70 tabular-nums shrink-0 ml-2">
+                  <span className="text-[#fff3d6]/70 tabular-nums shrink-0 ml-2 whitespace-nowrap">
                     {p.count} 人
                   </span>
                 </div>

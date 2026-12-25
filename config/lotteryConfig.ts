@@ -20,7 +20,7 @@ export const LOTTERY_CONFIG = {
   startQuote: "三阳开泰迎新岁，万象更新贺佳年",
   finalHeadline: "瑞羊送福 · 礼成启新",
   finalBlessing: "愿全体师生员工在 2027 喜气洋洋、行稳致远、万事顺遂！",
-  storageKey: "neyc_lottery_state_2027_v4",
+  storageKey: "neyc_lottery_state_2027_v5",
   customMembersKey: "neyc_lottery_custom_members_2027_v4",
 } as const;
 
@@ -64,6 +64,10 @@ export const ROUND_META: RoundMeta[] = [
 /**
  * 三轮八组抽奖配置（3-3-2，共 8 次，总名额 237 人）
  * 名额与默认参与名单人数一致，八组全部抽完后每位参与者均有奖。
+ * 实物按组内数量由少到多抽取，最后两组为原清单第 1 项（38 份）与第 2 项（32 份）：
+ * - 第一轮：25 + 25 + 32 = 82 人
+ * - 第二轮：25 + 30 + 30 = 85 人
+ * - 第三轮：32 + 38 = 70 人
  * 仅保留最清晰、绝对无重叠的两种排布预设：
  * - kernel: 居中饱满、两端收尖的错落对称布局
  * - brick:  交错半步偏移的规整布局
@@ -73,8 +77,8 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     id: 1,
     round: 1,
     groupInRound: "A",
-    name: "三阳开泰奖",
-    count: 30,
+    name: "油",
+    count: 25,
     description: "三阳启泰，万象维新，愿您新岁开局顺遂、前程坦荡。",
     stageName: "第 1 组",
     stageAccent: "#e4b35c",
@@ -85,8 +89,8 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     id: 2,
     round: 1,
     groupInRound: "B",
-    name: "喜气洋洋奖",
-    count: 29,
+    name: "袜子",
+    count: 25,
     description: "喜气盈庭，清和致福，愿您朝朝皆有欢欣、岁岁常安。",
     stageName: "第 2 组",
     stageAccent: "#d95b48",
@@ -97,8 +101,8 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     id: 3,
     round: 1,
     groupInRound: "C",
-    name: "瑞羊呈祥奖",
-    count: 30,
+    name: "施华蔻羊绒脂滋养洗护套装",
+    count: 32,
     description: "灵羊衔瑞，祥云护岁，愿您所求皆有所应、所行皆遇良机。",
     stageName: "第 3 组",
     stageAccent: "#e4c274",
@@ -109,8 +113,8 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     id: 4,
     round: 2,
     groupInRound: "A",
-    name: "万象更新奖",
-    count: 29,
+    name: "新年糖",
+    count: 25,
     description: "岁序更迭，万象焕新，愿您新岁满目生辉、步步皆景。",
     stageName: "第 1 组",
     stageAccent: "#e26a56",
@@ -121,7 +125,7 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     id: 5,
     round: 2,
     groupInRound: "B",
-    name: "和羊致远奖",
+    name: "农夫山泉100%纯果汁NFC橙汁",
     count: 30,
     description: "温良如羊，行稳致远，愿您心有暖意、步履从容向未来。",
     stageName: "第 2 组",
@@ -133,8 +137,8 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     id: 6,
     round: 2,
     groupInRound: "C",
-    name: "春风得意奖",
-    count: 29,
+    name: "沃隆每日纯坚果",
+    count: 30,
     description: "春风得意，才思舒展，愿您顺风顺遂、常怀惬意与荣光。",
     stageName: "第 3 组",
     stageAccent: "#eab95e",
@@ -145,8 +149,8 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     id: 7,
     round: 3,
     groupInRound: "A",
-    name: "金羊献瑞奖",
-    count: 30,
+    name: "蓝月亮洗衣液至尊浓缩机洗组合",
+    count: 32,
     description: "金晖照庭，瑞气充盈，愿您福泽绵厚、嘉事连连而至。",
     stageName: "第 1 组",
     stageAccent: "#e8ca7e",
@@ -157,8 +161,8 @@ export const PRIZE_CONFIG: PrizeCategory[] = [
     id: 8,
     round: 3,
     groupInRound: "B",
-    name: "羊年大吉奖",
-    count: 30,
+    name: "亮动原浆啤酒",
+    count: 38,
     description: "辞旧迎新，万福骈臻，愿您 2027 喜气洋洋、顺遂长安。",
     stageName: "第 2 组",
     stageAccent: "#dc533f",

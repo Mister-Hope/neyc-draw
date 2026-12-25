@@ -16,6 +16,7 @@ export const DrawingStage: React.FC<DrawingStageProps> = ({
 }) => {
   const actualCount = Math.min(currentPrize.count, remainingCount);
   const groupLabel = currentPrize.stageName;
+  const isLongPrizeName = currentPrize.name.length > 9;
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-between py-1 pointer-events-none">
@@ -30,10 +31,13 @@ export const DrawingStage: React.FC<DrawingStageProps> = ({
         </div>
 
         <h2
-          className="font-serif font-bold text-[#fffaf0] hero-title-shadow tracking-[0.12em] mb-1"
+          className="font-serif font-bold text-[#fffaf0] hero-title-shadow tracking-[0.12em] mb-1 break-words"
           style={{
-            fontSize: "clamp(1.7rem, 3.4vw, 2.9rem)",
-            lineHeight: 1.15,
+            fontSize: isLongPrizeName
+              ? "clamp(1.35rem, 2.8vw, 2.35rem)"
+              : "clamp(1.7rem, 3.4vw, 2.9rem)",
+            lineHeight: 1.18,
+            letterSpacing: isLongPrizeName ? "0.06em" : undefined,
             textWrap: "balance",
           }}
         >

@@ -77,6 +77,9 @@ function buildRowCounts(count: number, type: FormationType): number[] {
   if (count === 24) {
     return type === "kernel" ? [6, 7, 8, 3] : [5, 6, 7, 4, 2];
   }
+  if (count === 25) {
+    return type === "kernel" ? [5, 6, 7, 4, 3] : [5, 6, 7, 5, 2];
+  }
   if (count === 23) {
     return type === "kernel" ? [5, 7, 8, 3] : [5, 6, 7, 3, 2];
   }
@@ -85,6 +88,12 @@ function buildRowCounts(count: number, type: FormationType): number[] {
   }
   if (count === 29) {
     return type === "kernel" ? [6, 7, 8, 5, 3] : [5, 6, 8, 7, 3];
+  }
+  if (count === 32) {
+    return [6, 7, 8, 7, 4];
+  }
+  if (count === 38) {
+    return [7, 8, 8, 8, 7];
   }
 
   // Fallback for any custom member count: middle row longest, full top, narrow tucked bottom

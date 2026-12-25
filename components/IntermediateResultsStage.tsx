@@ -37,6 +37,7 @@ export const IntermediateResultsStage: React.FC<IntermediateResultsStageProps> =
   hasNextReviewed = false,
 }) => {
   const [copied, setCopied] = useState(false);
+  const isLongPrizeName = prize.name.length > 9;
 
   const nextLabel = isLast
     ? "礼成祝福"
@@ -70,11 +71,22 @@ export const IntermediateResultsStage: React.FC<IntermediateResultsStageProps> =
         </div>
 
         <h2
-          className="font-serif font-bold text-[#fffaf0] hero-title-shadow tracking-[0.12em]"
-          style={{ fontSize: "clamp(1.6rem, 3.2vw, 2.7rem)", lineHeight: 1.15 }}
+          className="font-serif font-bold text-[#fffaf0] hero-title-shadow tracking-[0.12em] break-words"
+          style={{
+            fontSize: isLongPrizeName
+              ? "clamp(1.35rem, 2.9vw, 2.4rem)"
+              : "clamp(1.55rem, 3.2vw, 2.7rem)",
+            lineHeight: 1.18,
+            letterSpacing: isLongPrizeName ? "0.06em" : undefined,
+            textWrap: "balance",
+          }}
         >
-          {prize.name} · 获奖名单
+          {prize.name}
         </h2>
+
+        <p className="mt-0.5 font-serif text-xs md:text-sm tracking-[0.3em] text-[#ffe6aa]/90 hero-title-shadow">
+          获奖名单
+        </p>
       </div>
 
       {/* Completely unobstructed center displaying the settled glare-free 3D cards directly */}

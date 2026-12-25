@@ -1,17 +1,22 @@
 import React, { useState } from "react";
 import { Winner } from "../types";
 import { LOTTERY_CONFIG, PRIZES } from "../constants";
+import { canExportResults } from "../utils/resultsExport";
 
 interface ResultsStageProps {
   winners: Winner[];
   onReplayGroup?: (prizeIndex: number) => void;
+  onExport: () => boolean;
 }
 
 export const ResultsStage: React.FC<ResultsStageProps> = ({
   winners,
   onReplayGroup,
+  onExport,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [exported, setExported] = useState(false);
+  const canExport = canExportResults(winners);
 
   const winnersByPrize = PRIZES.map((prize) => ({
     ...prize,
@@ -35,6 +40,12 @@ export const ResultsStage: React.FC<ResultsStageProps> = ({
         window.setTimeout(() => setCopied(false), 2200);
       })
       .catch(() => {});
+  };
+
+  const handleExport = () => {
+    if (!onExport()) return;
+    setExported(true);
+    window.setTimeout(() => setExported(false), 2200);
   };
 
   return (
@@ -71,13 +82,13 @@ export const ResultsStage: React.FC<ResultsStageProps> = ({
                   "linear-gradient(160deg, rgba(112,24,20,0.92) 0%, rgba(72,15,12,0.94) 100%)",
               }}
             >
-              <div className="pb-2.5 mb-3 border-b border-[#f0cb78]/25 flex items-baseline justify-between gap-2">
-                <h3 className="font-serif font-semibold text-base text-[#fbe3a6] whitespace-nowrap truncate">
+              <div className="pb-2.5 mb-3 border-b border-[#f0cb78]/25">
+                <h3 className="font-serif font-semibold text-base text-[#fbe3a6] leading-snug break-words">
                   {group.name}
                 </h3>
-                <span className="text-xs text-[#fff3d6]/75 tabular-nums shrink-0">
-                  {group.round}轮{group.stageName} · {group.winners.length}人
-                </span>
+                <p className="mt-1 text-xs text-[#fff3d6]/75 tabular-nums">
+                  第{group.round}轮 · {group.stageName} · {group.winners.length}人
+                </p>
               </div>
 
               <div className="flex flex-wrap gap-1.5 content-start flex-1">
@@ -99,14 +110,31 @@ export const ResultsStage: React.FC<ResultsStageProps> = ({
         </div>
       </div>
 
-      <div className="shrink-0 mt-4 flex items-center gap-4">
-        <button
-          type="button"
-          onClick={handleCopyAll}
-          className="btn-seal-primary px-9 py-2.5 text-sm rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+      <div className="shrink-0 mt-4 flex flex-col items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+          {canExport && (
+            <button
+              type="button"
+              onClick={handleExport}
+              className="btn-seal-primary px-8 py-2.5 text-sm rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {exported ? "已开始下载" : "下载结果表（TXT）"}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleCopyAll}
+            className="btn-seal-primary px-9 py-2.5 text-sm rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            {copied ? "已复制全部名单" : "复制全部名单"}
+          </button>
+        </div>
+        <p
+          aria-live="polite"
+          className={`min-h-7 rounded-full border border-[#f0cb78]/30 bg-[#320907]/85 px-4 py-1 text-xs md:text-sm text-[#ffe2a0] hero-title-shadow ${exported ? "" : "invisible"}`}
         >
-          {copied ? "已复制全部名单" : "复制全部名单"}
-        </button>
+          结果表已保存到本地下载目录
+        </p>
       </div>
     </div>
   );

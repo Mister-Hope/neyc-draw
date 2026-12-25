@@ -19,12 +19,10 @@ export const RoundIntroStage: React.FC<RoundIntroStageProps> = ({
   return (
     <div className="stage-fade-in flex flex-col items-center justify-center text-center max-w-2xl px-6 pointer-events-auto">
       <div className="lacquer-plaque rounded-2xl px-8 md:px-14 py-9 md:py-11 flex flex-col items-center mb-8">
-        <div className="flex items-center gap-3 text-xs md:text-sm tracking-[0.22em] text-[#ffd985] mb-3.5 hero-title-shadow">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs md:text-sm tracking-[0.22em] text-[#ffd985] mb-3.5 hero-title-shadow">
           <span>第 {round} 轮</span>
           <span aria-hidden="true">·</span>
           <span>{stageName}</span>
-          <span aria-hidden="true">·</span>
-          <span>{prizeName}</span>
         </div>
 
         <h1
@@ -43,6 +41,18 @@ export const RoundIntroStage: React.FC<RoundIntroStageProps> = ({
         <p className="text-base md:text-lg text-[#fff2d2] font-serif tracking-wide max-w-xl leading-relaxed hero-title-shadow">
           {meta.motto}
         </p>
+
+        <div className="mt-4 max-w-full flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-[#f0cb78]/35 bg-[#3a0c0a]/55 px-5 py-2 hero-title-shadow">
+          <span className="text-xs md:text-sm font-serif tracking-[0.16em] text-[#ffdf99]/90 whitespace-nowrap">
+            本轮{stageName}奖品
+          </span>
+          <span aria-hidden="true" className="text-[#ffdf99]/65">
+            ·
+          </span>
+          <strong className="font-serif text-base md:text-xl font-semibold tracking-wide text-[#fffaf0] break-words">
+            {prizeName}
+          </strong>
+        </div>
       </div>
 
       <button
